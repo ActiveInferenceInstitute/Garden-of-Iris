@@ -32,10 +32,10 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parent.parent
 PIN_PATH = ROOT / ".github" / "gnn-pin.json"
-PIN_COMMIT = "75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf"
-PIN_TAG = "v5.1.0"
-BOOTSTRAP_SHA256 = "f638d4c01fe7de31e43d793e59bf382d0c3d1a82f365c59238334a2b40adfb37"
-MANIFEST_SHA256 = "43b33c0b2b40386afa3f306fec4cc13bc1fd7c3b570fbf11d5008bad5c8e6b51"
+PIN_COMMIT = "a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749"
+PIN_TAG = "v5.2.0"
+BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
+MANIFEST_SHA256 = "bf9dca6f3334037727767e9dfe835c7c2d244a26fc8b4800e5420c055201ef9d"
 RUNTIME_DEPENDENCIES = ("defusedxml", "psutil", "pyyaml")
 EXEMPLAR_RELPATH = "input/gnn_files/basics/static_perception.md"
 
@@ -89,7 +89,7 @@ def pip_install(*args: str) -> None:
         hint = ""
         if sys.version_info >= (3, 15):
             hint = (
-                "\nhint: the pinned parser declares requires-python '>=3.11,<3.15'; "
+                "\nhint: the pinned parser declares requires-python '>=3.12,<3.15'; "
                 f"run this check with Python 3.12 (the CI pin), not {sys.version_info.major}.{sys.version_info.minor}"
             )
         raise SystemExit(f"pip install failed (exit {exc.returncode}){hint}") from exc
@@ -114,10 +114,10 @@ def verify(
     install_parser: bool = False,
     install_only: bool = False,
 ) -> dict:
-    if not (3, 11) <= sys.version_info[:2] < (3, 15):
+    if not (3, 12) <= sys.version_info[:2] < (3, 15):
         raise ConformanceError(
             "runtime-unsupported",
-            "the pinned GNN parser requires Python >=3.11,<3.15; select a compatible interpreter explicitly",
+            "the pinned GNN parser requires Python >=3.12,<3.15; select a compatible interpreter explicitly",
         )
     if origin_mode not in {"installed", "source"}:
         raise ConformanceError("source-origin-invalid", "origin mode must be installed or source")
@@ -137,7 +137,7 @@ def verify(
         or pin.commit != PIN_COMMIT
         or pin.tag != PIN_TAG
     ):
-        raise ConformanceError("source-pin-mismatch", "the reviewed resources bind exactly Garden's v5.1.0 pin")
+        raise ConformanceError("source-pin-mismatch", "the reviewed resources bind exactly Garden's v5.2.0 pin")
     print(f"pin: {pin.repository} {pin.tag} ({pin.commit}), schema {pin.schema}", flush=True)
     if install_parser:
         print(f"installing: {install(pin)}", flush=True)
@@ -224,7 +224,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--bootstrap", type=Path, default=os.environ.get("GNN_BOOTSTRAP"),
                         help="independently reviewed bootstrap file (GNN_BOOTSTRAP)")
     parser.add_argument("--source-manifest", type=Path, default=os.environ.get("GNN_SOURCE_MANIFEST"),
-                        help="independent complete v5.1.0 source manifest (GNN_SOURCE_MANIFEST)")
+                        help="independent complete v5.2.0 source manifest (GNN_SOURCE_MANIFEST)")
     parser.add_argument("--origin-mode", choices=("installed", "source"),
                         default=os.environ.get("GNN_ORIGIN_MODE", "installed"))
     parser.add_argument("--package-root", type=Path, default=os.environ.get("GNN_PACKAGE_ROOT"),

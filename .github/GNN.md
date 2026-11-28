@@ -6,8 +6,8 @@ display name `gnn conformance (pinned)`, in
 [`workflows/ci.yml`](workflows/ci.yml).
 
 It reads [`.github/gnn-pin.json`](gnn-pin.json) (schema `gnn-importer-pin/v1`), which
-pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
-(`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`, recorded 2026-11-24). Before importing
+pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
+(`a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749`, recorded 2026-11-28). Before importing
 GNN it verifies standalone bootstrap bytes and an independently frozen complete
 manifest, selected by `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST`.
 Installed mode requires genuine exact Git distribution provenance, import ownership
@@ -34,6 +34,6 @@ receipt is published. Preserve any type-check warning sentinel; no source or
 installed verdict proves native execution or scientific semantics.
 Hosted delivery of reviewed resources remains separately required.
 
-The pinned package declares `requires-python >=3.11,<3.15`, so run the arm on
+The pinned package declares `requires-python >=3.12,<3.15`, so run the arm on
 Python 3.12 (the CI pin). Details and measured runtimes:
 [`../docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md).
