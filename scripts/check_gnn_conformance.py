@@ -32,10 +32,10 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parent.parent
 PIN_PATH = ROOT / ".github" / "gnn-pin.json"
-PIN_COMMIT = "a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749"
+PIN_COMMIT = "4a7cccce6d4d7cb483f00323ec5cdd79300f3464"
 PIN_TAG = "v5.2.0"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "bf9dca6f3334037727767e9dfe835c7c2d244a26fc8b4800e5420c055201ef9d"
+MANIFEST_SHA256 = "74fe9edcefe7ef4c6fcdd56934bbcf5230bfef7eeab747836a0a016e64a8659b"
 RUNTIME_DEPENDENCIES = ("defusedxml", "psutil", "pyyaml")
 EXEMPLAR_RELPATH = "input/gnn_files/basics/static_perception.md"
 
