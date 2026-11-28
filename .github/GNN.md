@@ -5,7 +5,7 @@ in `scripts/check_gnn_conformance.py`. CI runs it as job key `gnn-conformance`,
 display name `gnn conformance (pinned)`, in
 [`workflows/ci.yml`](workflows/ci.yml).
 
-It reads [`gnn-pin.json`](gnn-pin.json) (schema `gnn-importer-pin/v1`), which
+It reads [`.github/gnn-pin.json`](gnn-pin.json) (schema `gnn-importer-pin/v1`), which
 pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
 (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`, recorded 2026-11-24). Before importing
 GNN it verifies standalone bootstrap bytes and an independently frozen complete
