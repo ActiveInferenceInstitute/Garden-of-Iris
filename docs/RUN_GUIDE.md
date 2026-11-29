@@ -56,7 +56,7 @@ or unknown trailing arguments fail before executing an arm or writing a report.
 
 CI pins Python 3.12. The `gnn` arm requires it: the pinned
 `generalized-notation-notation` package declares `requires-python
->=3.11,<3.15`, so the arm refuses to install on 3.15 and later. Other arms run
+>=3.12,<3.15`, so the arm refuses to install on 3.15 and later. Other arms run
 on any supported Python 3.
 
 ## CI
@@ -78,7 +78,7 @@ unavailable, so local gate runs are the only executable gate; a green local
 - Pin file: [`.github/gnn-pin.json`](../.github/gnn-pin.json), schema
   `gnn-importer-pin/v1`.
 - Pinned revision: `ActiveInferenceInstitute/Generalized_Notation_Notation` at
-  tag `v5.2.1`, revision `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`, recorded
+  tag `v5.3.0`, revision `8db7dab691a9707854f7aa9622b3e2c269383332`, recorded
   2026-11-29.
 - Pointer: [`.github/GNN.md`](../.github/GNN.md) records what the conformance
   job parses and which sketch set counts.
