@@ -39,7 +39,7 @@ python scripts/gate.py list     # the arm table with exact commands
 There is no `types` arm. The `gnn` arm requires independently reviewed bootstrap
 and manifest inputs before candidate import; use explicit no-install source or
 genuine installed-origin qualification as described in `.github/GNN.md`.
-The pinned package requires Python `>=3.11,<3.15`; CI selects Python 3.12.
+The pinned package requires Python `>=3.12,<3.15`; CI selects Python 3.12.
 Source proof is not installed, native, scientific or hosted proof.
 Historical arm wall times, test inventory and before/after comparison live in
 [docs/_generated/GATES.md](docs/_generated/GATES.md);

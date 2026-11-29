@@ -52,8 +52,8 @@ identity_selftest.py  bf029061b62c0b1d0275d71126fc7f962242ee7d32847958dc481fc287
 arm_docs.py  08a83f132ce9b36cd538a8ace8bf718c1eefd2d6a3f2747baa6f10c1af6ccfaf
 arm_bench.py  188e620cbb0ba5f5c124c5390b4d2089642956166ed1a115947666b933097017
 cli.py  4930bfce0fb9a4cfa4746f98b63bde83cc7fe6957bbe1e832b30644a3e2d7872
-common.py  ccf0e56d1a9466e3690ace00a6afbef570813762e889cd03cd470c7576753880
-gnn-pin.json  b47c1d77ad9a3e4d08ada1a3e631f0b677b8e4f50a5b68ba25052d161925776e
+common.py  6ed850b165030650c3383b02af3db2de9696de88a1bc9402d8eed6e9a051c9ba
+gnn-pin.json  b7b8f962787eb2818f0ae86c8e46fc67e58374cd4b7655454c287cec2e7dbe70
 ```
 
 `python scripts/gate.py docs` checks the schema and complete digest block, runs
