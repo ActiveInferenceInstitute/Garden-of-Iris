@@ -20,7 +20,7 @@ independently reviewed files linked in [GNN conformance](../.github/GNN.md).
 
 ```bash
 GNN_BOOTSTRAP=/path/to/reviewed/gnn_bootstrap.py \
-GNN_SOURCE_MANIFEST=/path/to/reviewed/v5.3.0-source-manifest.json \
+GNN_SOURCE_MANIFEST=/path/to/reviewed/v5.4.0-source-manifest.json \
 python scripts/gate.py all
 ```
 
@@ -89,8 +89,8 @@ unavailable, so local gate runs are the only executable gate; a green local
 - Pin file: [`.github/gnn-pin.json`](../.github/gnn-pin.json), schema
   `gnn-importer-pin/v1`.
 - Pinned revision: `ActiveInferenceInstitute/Generalized_Notation_Notation` at
-  tag `v5.3.0`, revision `8db7dab691a9707854f7aa9622b3e2c269383332`, recorded
-  2026-11-29.
+  tag `v5.4.0`, revision `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`, recorded
+  2026-11-30.
 - Pointer: [`.github/GNN.md`](../.github/GNN.md) records what the conformance
   job parses and which sketch set counts.
 - Implementation: `scripts/check_gnn_conformance.py`; pin reading uses independently
