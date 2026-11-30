@@ -14,7 +14,7 @@
 - [`dependabot.yml`](dependabot.yml) — dependency update configuration.
 - [`gnn-pin.json`](gnn-pin.json) — the canonical GNN pin, schema
   `gnn-importer-pin/v1`: `ActiveInferenceInstitute/Generalized_Notation_Notation`
-  at tag `v5.3.0`, revision `8db7dab691a9707854f7aa9622b3e2c269383332`,
+  at tag `v5.4.0`, revision `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`,
   recorded 2026-11-28. It is the only source of the pin; the conformance code
   reads it and fails on a schema, repository, or revision mismatch.
 - [`GNN.md`](GNN.md) — what the pinned GNN conformance arm checks.

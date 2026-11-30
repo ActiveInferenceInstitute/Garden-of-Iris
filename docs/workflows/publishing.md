@@ -53,7 +53,7 @@ arm_docs.py  08a83f132ce9b36cd538a8ace8bf718c1eefd2d6a3f2747baa6f10c1af6ccfaf
 arm_bench.py  188e620cbb0ba5f5c124c5390b4d2089642956166ed1a115947666b933097017
 cli.py  4930bfce0fb9a4cfa4746f98b63bde83cc7fe6957bbe1e832b30644a3e2d7872
 common.py  6ed850b165030650c3383b02af3db2de9696de88a1bc9402d8eed6e9a051c9ba
-gnn-pin.json  b7b8f962787eb2818f0ae86c8e46fc67e58374cd4b7655454c287cec2e7dbe70
+gnn-pin.json  874277cb2a2be9bf54aa897b334398f945500ce6009fd54964c03fd9c5da12ba
 ```
 
 `python scripts/gate.py docs` checks the schema and complete digest block, runs
