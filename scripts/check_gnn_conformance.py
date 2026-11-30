@@ -32,10 +32,10 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parent.parent
 PIN_PATH = ROOT / ".github" / "gnn-pin.json"
-PIN_COMMIT = "8db7dab691a9707854f7aa9622b3e2c269383332"
-PIN_TAG = "v5.3.0"
+PIN_COMMIT = "e2bba8ae2bb5c656558a59cfa5927229f3f4e436"
+PIN_TAG = "v5.4.0"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37"
+MANIFEST_SHA256 = "aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193"
 RUNTIME_DEPENDENCIES = ("defusedxml", "psutil", "pyyaml")
 EXEMPLAR_RELPATH = "input/gnn_files/basics/static_perception.md"
 
@@ -137,7 +137,7 @@ def verify(
         or pin.commit != PIN_COMMIT
         or pin.tag != PIN_TAG
     ):
-        raise ConformanceError("source-pin-mismatch", "the reviewed resources bind exactly Garden's v5.3.0 pin")
+        raise ConformanceError("source-pin-mismatch", "the reviewed resources bind exactly Garden's v5.4.0 pin")
     print(f"pin: {pin.repository} {pin.tag} ({pin.commit}), schema {pin.schema}", flush=True)
     if install_parser:
         print(f"installing: {install(pin)}", flush=True)
@@ -224,7 +224,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--bootstrap", type=Path, default=os.environ.get("GNN_BOOTSTRAP"),
                         help="independently reviewed bootstrap file (GNN_BOOTSTRAP)")
     parser.add_argument("--source-manifest", type=Path, default=os.environ.get("GNN_SOURCE_MANIFEST"),
-                        help="independent complete v5.3.0 source manifest (GNN_SOURCE_MANIFEST)")
+                        help="independent complete v5.4.0 source manifest (GNN_SOURCE_MANIFEST)")
     parser.add_argument("--origin-mode", choices=("installed", "source"),
                         default=os.environ.get("GNN_ORIGIN_MODE", "installed"))
     parser.add_argument("--package-root", type=Path, default=os.environ.get("GNN_PACKAGE_ROOT"),
