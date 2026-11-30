@@ -54,10 +54,10 @@ or unknown trailing arguments fail before executing an arm or writing a report.
 
 ## Interpreter
 
-CI pins Python 3.12. The `gnn` arm requires it: the pinned
-`generalized-notation-notation` package declares `requires-python
->=3.12,<3.15`, so the arm refuses to install on 3.15 and later. Other arms run
-on any supported Python 3.
+CI uses Python 3.12. For the `gnn` arm, use Python 3.12–3.14, the range
+`>=3.12,<3.15` declared by the pinned `generalized-notation-notation`
+package. Other arms use a supported Python 3 interpreter with their listed
+dependencies.
 
 ## CI
 
