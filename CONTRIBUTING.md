@@ -22,7 +22,7 @@ all contributions are published publicly.
 
 ## How to contribute
 
-1. Fork the repository (or work on a branch of `master`).
+1. Fork the repository (or work on a branch of `main`).
 2. Make your change, keeping the existing style.
 3. Verify with the repository gate (one entry point, the same arms CI runs):
    - `pip install -r requirements-dev.txt`,
@@ -32,9 +32,10 @@ all contributions are published publicly.
      generated-number check,
    - `python scripts/gate.py syntax` — the compile check,
    - `python scripts/gate.py all` before proposing a merge; `models` needs
-     network, `gnn` needs Python 3.12 (see [docs/RUN_GUIDE.md](docs/RUN_GUIDE.md)).
+     network, and `gnn` needs Python 3.12–3.14. See the
+     [run guide](docs/RUN_GUIDE.md) for prerequisites.
    Add a test when you change behavior.
-4. Open a pull request against `master` describing what you changed and why.
+4. Open a pull request against `main` describing what you changed and why.
 
 ## Reviewing documentation
 
