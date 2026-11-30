@@ -8,10 +8,20 @@ the same argv.
 ## Quick start
 
 ```bash
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
 python scripts/gate.py          # default arm: fast
-python scripts/gate.py all      # every distinct check, once each
+python scripts/gate.py docs     # documentation checks
 python scripts/gate.py list     # the arm table with the exact commands
+```
+
+For the complete gate, use Python 3.12 to match CI. The model catalog check
+and default GNN provisioning need network access. Set both paths to the
+independently reviewed files linked in [GNN conformance](../.github/GNN.md).
+
+```bash
+GNN_BOOTSTRAP=/path/to/reviewed/gnn_bootstrap.py \
+GNN_SOURCE_MANIFEST=/path/to/reviewed/v5.3.0-source-manifest.json \
+python scripts/gate.py all
 ```
 
 The exact command of every arm, the current test inventory, and the measured
@@ -45,9 +55,10 @@ Do not hand-edit measured numbers or mark `docs` green while `report --check` fa
 `fast` is the offline subset of `tests`; `pytest.ini` declares the `network`
 marker, and no test carries it today, so both arms collect the same suite. `all`
 runs `syntax`, `docs`, `tests`, `models`, and `gnn` — it does not run `fast`
-again, because `tests` covers it. `admission` is outside `all`, `measure` and CI
-until hosted delivery of the reviewed GNN inputs exists; run it wherever those
-inputs are bound.
+again, because `tests` covers it. The CI workflow defines retrieval of the
+reviewed bootstrap and manifest for `gnn`. The separate `admission` arm stays
+outside `all`, `measure`, and CI. Run it explicitly with those reviewed files
+and the local package root and exemplar listed above.
 
 Administrative modes `list`, `report` and `measure` must stand alone; mixed commands
 or unknown trailing arguments fail before executing an arm or writing a report.
