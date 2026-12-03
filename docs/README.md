@@ -44,7 +44,7 @@ key `checks` (display name `checks`) runs `syntax`, `docs`, `tests`, and
 `gnn conformance (pinned)`) runs `gnn`. The GNN pin is
 [`.github/gnn-pin.json`](../.github/gnn-pin.json) — schema
 `gnn-importer-pin/v1`, `ActiveInferenceInstitute/Generalized_Notation_Notation`
-at `v5.4.0` (`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`) — and
+at `v5.4.1` (`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`) — and
 [`.github/GNN.md`](../.github/GNN.md) records what the conformance arm parses.
 Commands, per-arm prerequisites, and the hosted-CI caveat are in
 [RUN_GUIDE.md](RUN_GUIDE.md).
