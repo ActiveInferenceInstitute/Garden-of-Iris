@@ -107,7 +107,7 @@ pip install -r requirements.txt
 Core development dependencies are listed in [requirements-dev.txt](requirements-dev.txt):
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt -c constraints-dev.txt   # pinned test environment
 python scripts/gate.py          # default arm: the offline unit suite
 python scripts/gate.py all      # every check, once each (see docs/RUN_GUIDE.md)
 ```

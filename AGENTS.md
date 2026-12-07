@@ -32,7 +32,7 @@ only merge evidence. Arms: `syntax`, `docs`, `fast`, `tests`,
 `models`, `gnn`.
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt -c constraints-dev.txt
 python scripts/gate.py          # default arm: fast (offline unit suite)
 python scripts/gate.py all      # syntax, docs, tests, models (network), gnn
 python scripts/gate.py list     # the arm table with exact commands
