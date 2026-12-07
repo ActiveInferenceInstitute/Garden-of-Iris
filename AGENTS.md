@@ -26,7 +26,9 @@ Institute; published under CC BY 4.0. See [README.md](README.md) and
 ## Gates (run before publishing)
 
 One entry point, `scripts/gate.py`; `.github/workflows/ci.yml` runs these same
-arms, so a local run is the gate. Arms: `syntax`, `docs`, `fast`, `tests`,
+arms, so a local run is the gate. Hosted GitHub Actions is currently unavailable
+for the organization, so `python scripts/gate.py all` on the merged commit is the
+only merge evidence. Arms: `syntax`, `docs`, `fast`, `tests`,
 `models`, `gnn`.
 
 ```bash
