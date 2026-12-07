@@ -6,8 +6,8 @@ display name `gnn conformance (pinned)`, in
 [`workflows/ci.yml`](workflows/ci.yml).
 
 It reads [`.github/gnn-pin.json`](gnn-pin.json) (schema `gnn-importer-pin/v1`), which
-pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.1`
-(`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`, recorded 2026-12-03). Before importing
+pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded 2026-12-06). Before importing
 GNN it verifies standalone bootstrap bytes and an independently frozen complete
 manifest, selected by `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST`.
 Installed mode requires genuine exact Git distribution provenance, import ownership
@@ -32,8 +32,8 @@ acquisition. `GNN_NO_INSTALL=1` prohibits installation. All actual parser/checke
 calls share the qualified-source lifetime and its exit revalidation before the
 receipt is published. Preserve any type-check warning sentinel; no source or
 installed verdict proves native execution or scientific semantics.
-The hosted job downloads the reviewed [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/2d8e29898f45cfbea367eb347f7f4a059b439b19/gnn_bootstrap.py) and
-[v5.4.1 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/2d8e29898f45cfbea367eb347f7f4a059b439b19/v5.4.1-source-manifest.json). The verifier checks the
+The hosted job downloads the reviewed [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py) and
+[v6.0.0 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json). The verifier checks the
 resource digests before using the installed parser.
 
 The pinned package declares `requires-python >=3.12,<3.15`, so run the arm on
