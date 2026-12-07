@@ -8,7 +8,7 @@ the same argv.
 ## Quick start
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt -c constraints-dev.txt
 python scripts/gate.py          # default arm: fast
 python scripts/gate.py docs     # documentation checks
 python scripts/gate.py list     # the arm table with the exact commands
