@@ -107,11 +107,17 @@ def _load_cache(path, period_column):
     return frame
 
 
+# Period keys are written with these exact formats (see the strftime calls in the
+# daily, weekly and monthly stages); parse them the same way instead of letting
+# pandas infer a format per element.
+PERIOD_FORMATS = {"Date": "%Y-%m-%d", "Week_Start_Date": "%Y-%m-%d", "Month_Year": "%B %Y"}
+
+
 def _summary_frame(path, period_column):
     frame = _load_cache(path, period_column)
     if not Path(path).exists():
         raise FileNotFoundError(path)
-    frame[period_column] = pd.to_datetime(frame[period_column])
+    frame[period_column] = pd.to_datetime(frame[period_column], format=PERIOD_FORMATS[period_column])
     return frame
 
 
@@ -382,7 +388,7 @@ def create_weekly_summaries():
         return conversation
 
     daily_summaries_df = _summary_frame('daily_summaries.csv', 'Date')
-    daily_summaries_df.set_index('Date', inplace=True)
+    daily_summaries_df = daily_summaries_df.set_index('Date')
     weekly_groups = daily_summaries_df.resample('W-MON')
 
     weekly_summaries_df = _load_cache("weekly_summaries.csv", "Week_Start_Date")
@@ -507,7 +513,7 @@ def create_monthly_summaries():
 
     # Load weekly_summaries.csv into a DataFrame
     weekly_summaries_df = _summary_frame('weekly_summaries.csv', 'Week_Start_Date')
-    weekly_summaries_df.set_index('Week_Start_Date', inplace=True)
+    weekly_summaries_df = weekly_summaries_df.set_index('Week_Start_Date')
     
     # Group the weekly summaries by month
     monthly_groups = weekly_summaries_df.resample(pd.offsets.MonthEnd())
@@ -772,7 +778,7 @@ def create_seasonal_summaries():
 
     # Load monthly_summaries.csv into a DataFrame
     monthly_summaries_df = _summary_frame('monthly_summaries.csv', 'Month_Year')
-    monthly_summaries_df.set_index('Month_Year', inplace=True)
+    monthly_summaries_df = monthly_summaries_df.set_index('Month_Year')
 
     # Define custom date ranges for each season based on approximate equinoxes and solstices
     seasons = {
