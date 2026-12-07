@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/ActiveInferenceInstitute/Garden-of-Iris/actions/workflows/ci.yml/badge.svg)](https://github.com/ActiveInferenceInstitute/Garden-of-Iris/actions/workflows/ci.yml)
 
+> **Hosted CI is currently unavailable.** GitHub Actions is unavailable for the ActiveInferenceInstitute organization (billing lock, December 2026), so `ci.yml` does not run and the badge above is not current evidence. Until hosted runs return, the merge evidence is a local `python scripts/gate.py all` on the exact commit being merged (with the reviewed `GNN_BOOTSTRAP`/`GNN_SOURCE_MANIFEST` inputs for the `gnn` arm); see [docs/RUN_GUIDE.md](docs/RUN_GUIDE.md).
+
 Experimental toolkit for **Iris** — a collective-intelligence language model —
 and the data pipeline that feeds it. This repository is stewarded by the
 [Active Inference Institute](https://www.activeinference.org).

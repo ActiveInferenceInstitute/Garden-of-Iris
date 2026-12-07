@@ -13,6 +13,11 @@ permissions:
 
 # Every step runs one arm of scripts/gate.py. The commands live there, not
 # here: a local `python scripts/gate.py <arm>` is byte-for-byte what CI runs.
+#
+# Hosted GitHub Actions is currently unavailable for the organization (billing
+# lock, December 2026), so this workflow does not run. Until it does, the merge
+# evidence is a local `python scripts/gate.py all` on the merged commit; see
+# docs/RUN_GUIDE.md.
 # The `fast` arm is the local default only; CI runs `tests`, which covers it.
 jobs:
   checks:
