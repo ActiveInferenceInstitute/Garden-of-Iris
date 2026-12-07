@@ -3,6 +3,7 @@
 import hashlib
 import json
 import random
+import warnings
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -323,3 +324,34 @@ def test_consumer_rejects_incomplete_context_even_with_matching_checksum(tmp_pat
     assert len(calls) == 1
     assert path.read_bytes() == before
     assert not Path("weekly_summaries.csv").exists()
+
+
+@pytest.mark.parametrize(
+    ("column", "periods", "expected"),
+    [
+        ("Date", ["2023-01-02", "2023-01-13"], ["2023-01-02", "2023-01-13"]),
+        ("Week_Start_Date", ["2023-01-02"], ["2023-01-02"]),
+        ("Month_Year", ["January 2023", "February 2023"], ["2023-01-01", "2023-02-01"]),
+    ],
+)
+def test_summary_frame_parses_period_keys_with_their_written_format(
+    tmp_path, monkeypatch, column, periods, expected
+):
+    # The loader's validation is covered elsewhere; this pins only the period parse.
+    frame = pd.DataFrame({column: periods})
+    monkeypatch.setattr(hindsight, "_load_cache", lambda path, period_column: frame.copy())
+    path = tmp_path / "summaries.csv"
+    path.write_text("", encoding="utf-8")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        parsed = hindsight._summary_frame(path, column)
+    assert list(parsed[column]) == [pd.Timestamp(value) for value in expected]
+
+
+def test_summary_frame_rejects_a_period_key_in_another_format(tmp_path, monkeypatch):
+    frame = pd.DataFrame({"Date": ["01/02/23"]})
+    monkeypatch.setattr(hindsight, "_load_cache", lambda path, period_column: frame.copy())
+    path = tmp_path / "summaries.csv"
+    path.write_text("", encoding="utf-8")
+    with pytest.raises(ValueError):
+        hindsight._summary_frame(path, "Date")
