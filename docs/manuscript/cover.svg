@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">FourThought in one conversation</title>
+<desc id="desc">A reflection recalls yesterday, a statement describes the present and a prediction can be checked tomorrow. A question leaves the explanation open.</desc>
+<rect x="0" y="0" width="1200" height="900" fill="#ffffff" stroke="none" stroke-width="0"/>
+<line x1="8" y1="12" x2="1192" y2="12" stroke="#191919" stroke-width="4"/>
+<text x="10" y="55" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#aa1127">FOURTHOUGHT   /   ILLUSTRATIVE DIALOGUE</text>
+<text x="8" y="125" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="51" letter-spacing="0" fill="#191919">What role does a message play?</text>
+<line x1="8" y1="162" x2="1192" y2="162" stroke="#b6b6b6" stroke-width="2"/>
+<text x="10" y="229" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="2" fill="#aa1127">YESTERDAY</text>
+<line x1="10" y1="275" x2="387" y2="275" stroke="#191919" stroke-width="3"/>
+<circle cx="26" cy="275" r="12" fill="#aa1127" stroke="none" stroke-width="0"/>
+<text x="10" y="357" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="39" letter-spacing="0" fill="#191919">Reflection</text>
+<text x="10" y="425" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">“We discussed</text>
+<text x="10" y="471" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">one article</text>
+<text x="10" y="517" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">yesterday.”</text>
+<text x="411" y="229" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="2" fill="#aa1127">NOW</text>
+<line x1="411" y1="275" x2="788" y2="275" stroke="#191919" stroke-width="3"/>
+<circle cx="427" cy="275" r="12" fill="#aa1127" stroke="none" stroke-width="0"/>
+<text x="411" y="357" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="39" letter-spacing="0" fill="#191919">Statement</text>
+<text x="411" y="425" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">“Two articles</text>
+<text x="411" y="471" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">are on today’s</text>
+<text x="411" y="517" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">agenda.”</text>
+<text x="812" y="229" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="2" fill="#aa1127">TOMORROW</text>
+<line x1="812" y1="275" x2="1189" y2="275" stroke="#191919" stroke-width="3"/>
+<circle cx="828" cy="275" r="12" fill="#aa1127" stroke="none" stroke-width="0"/>
+<text x="812" y="357" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="39" letter-spacing="0" fill="#191919">Prediction</text>
+<text x="812" y="425" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">“We will finish</text>
+<text x="812" y="471" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">both reviews</text>
+<text x="812" y="517" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="36" letter-spacing="0" fill="#454545">by tomorrow.”</text>
+<rect x="8" y="585" width="1184" height="191" fill="#191919" stroke="none" stroke-width="0"/>
+<text x="38" y="640" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="2" fill="#ffffff">QUESTION     /     OPEN INQUIRY</text>
+<text x="38" y="719" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="48" letter-spacing="0" fill="#ffffff">“What would make a review complete?”</text>
+<text x="10" y="840" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="30" letter-spacing="0" fill="#191919">A prediction can be recorded today. To assess it later, link the</text>
+<text x="10" y="881" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="30" letter-spacing="0" fill="#191919">original message to a dated outcome.</text>
+</svg>
