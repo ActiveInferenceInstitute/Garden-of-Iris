@@ -3,7 +3,9 @@
 Pytest suite for Garden-of-Iris. Core model-transport substitutions need no API key,
 but they do not prove a live service. GNN controls use actual parser/checker processes;
 Discord and neural-sketch tests require genuine prepared component dependencies.
-Missing components or skipped cases are unqualified prerequisites, not successes.
+Component dependencies are loaded during fixture setup, so both environments
+collect the same test inventory. Missing components produce explicit skips.
+Use a prepared component environment for qualification.
 
 ## Files
 

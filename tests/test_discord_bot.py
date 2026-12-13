@@ -1,6 +1,6 @@
 """Offline integration regressions against real Discord component types.
 
-Missing Discord/Airtable dependencies skip collection, not qualification. No
+Missing Discord/Airtable dependencies skip case execution after collection. No
 bot login, provider request, Airtable request or real private input is used.
 """
 
@@ -15,16 +15,20 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-discord = pytest.importorskip("discord")
-pyairtable = pytest.importorskip("pyairtable")
-pytest.importorskip("tqdm")
-from discord.ext import commands
-
 import iris_llm
+
+
+@pytest.fixture(scope="module")
+def discord():
+    return pytest.importorskip("discord")
 
 
 @pytest.fixture
 def bot_module(monkeypatch):
+    commands = pytest.importorskip("discord.ext.commands")
+    pyairtable = pytest.importorskip("pyairtable")
+    pytest.importorskip("tqdm")
+
     def forbidden(*args, **kwargs):
         pytest.fail("import attempted service, credential or private-input I/O")
 
@@ -50,7 +54,7 @@ def test_import_registers_usable_commands_without_service_initialization(bot_mod
     assert bot_module.bot.intents.message_content
 
 
-def test_frankeniris_offloads_provider_and_keeps_history_ids_and_delivery_on_loop(bot_module, monkeypatch):
+def test_frankeniris_offloads_provider_and_keeps_history_ids_and_delivery_on_loop(bot_module, discord, monkeypatch):
     async def scenario():
         loop = asyncio.get_running_loop()
         loop_thread = threading.get_ident()
@@ -343,7 +347,7 @@ def test_infuse_no_text_reports_a_diagnostic_without_a_provider_request(bot_modu
     asyncio.run(scenario())
 
 
-def test_bounded_embeds_preserve_all_text_image_and_final_interaction_controls(bot_module):
+def test_bounded_embeds_preserve_all_text_image_and_final_interaction_controls(bot_module, discord):
     async def scenario():
         deliveries = []
         view = discord.ui.View()
