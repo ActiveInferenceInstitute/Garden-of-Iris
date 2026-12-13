@@ -94,3 +94,11 @@ them.
 
 - [Architecture and data flow](architecture/README.md)
 - [Running and verifying the toolkit](operations/README.md)
+
+## How should an ambiguous contribution be represented?
+
+Compare a prediction and a reflection using the
+[FourThought method](manuscript/02_methods.md). For a contribution containing both,
+retain the source text and document the classification decision. The
+[reported limitations](manuscript/03_results_and_limitations.md) help distinguish a
+chosen category from independently measured agreement.
