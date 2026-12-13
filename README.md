@@ -182,3 +182,7 @@ Active Inference Institute's standard open license. See
 ## Methods manuscript
 
 [FourThought as a Data Model for Community Language-Model Experiments](docs/manuscript/README.md) includes the paper source and reproducible PDF build.
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
