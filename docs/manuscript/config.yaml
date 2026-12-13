@@ -1,7 +1,11 @@
 {
   "paper": {
     "title": "FourThought as a Data Model for Community Language-Model Experiments",
-    "subtitle": "A source-based account of the Garden-of-Iris toolkit"
+    "subtitle": "A source-based account of the Garden-of-Iris toolkit",
+    "cover": {
+      "image": "cover.png",
+      "alt": "A reflection recalls yesterday, a statement describes the present and a prediction can be checked tomorrow. A question leaves the explanation open."
+    }
   },
   "authors": [
     {
