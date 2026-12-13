@@ -126,7 +126,12 @@ class MaskedTokenAccuracy(tf.keras.metrics.SparseCategoricalAccuracy):
             if supplied.shape.rank == 1 and weights.shape.rank == 2:
                 supplied = supplied[:, tf.newaxis]
             weights *= supplied
-        return super().update_state(y_true, y_pred, sample_weight=weights)
+        # Accumulate weighted tokens directly across batches, even when sequence lengths differ.
+        return super().update_state(
+            tf.reshape(y_true, [-1]),
+            tf.reshape(y_pred, [-1, tf.shape(y_pred)[-1]]),
+            sample_weight=tf.reshape(weights, [-1]),
+        )
 
 
 def prepare_training_data(data, *, vocab_size=30000, max_length=256, d_model=512, seed=42):
