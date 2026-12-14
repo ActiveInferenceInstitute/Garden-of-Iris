@@ -229,7 +229,7 @@ columns `prompt,completion` (default output `ceresonepage.csv`) — a simple
 fine-tuning-data construction for "next sentence" generation. Import-safe;
 input and output paths can be passed as arguments.
 
-### iris_apparently.py — "DemocraticLLM" sketch (repaired, unverified)
+### DemocraticLLM sketch in `iris_apparently.py` (repaired, unverified)
 
 An unfinished TensorFlow/Keras attempt at an Iris architecture: a Transformer
 encoder–decoder (`DemocraticLLM`) whose encoder and decoder layers add extra
