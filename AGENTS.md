@@ -57,6 +57,16 @@ credentials. A skipped component or historical smoke does not qualify current so
 Never infer privacy authorization from a prompt label or claim live results from
 transport substitutions.
 
+## Reviewing examples and their evidence
+
+When changing a usage example, trace its inputs and destinations through the
+[script map](docs/architecture/ARCHITECTURE.md) and the
+[data descriptions](docs/architecture/DATA.md). Distinguish printed
+FourThought labels from an export file. Verify offline behavior with
+`python scripts/gate.py fast` before the full gate. For the GNN result,
+record the origin mode and whether the checker used the pinned exemplar or
+a repository sketch. [The conformance guide](.github/GNN.md) describes both.
+
 ## Boundaries
 
 - No secrets in the tree. Credentials come from environment variables
