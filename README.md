@@ -93,7 +93,16 @@ python discord_bot.py
 Its current component changes need real TensorFlow/sklearn qualification; full training
 also requires an authorized `text,source_id,timestamp` dataset and private `--output-dir`.
 Historical smoke does not qualify the current source. See
-[docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md#iris_apparentlypy-democraticllm-sketch-repaired-unverified).
+[the DemocraticLLM architecture sketch and its limits](docs/architecture/ARCHITECTURE.md#democraticllm-sketch-in-iris_apparentlypy-repaired-unverified).
+
+## Checking the toolkit without sending community data
+
+With the [development dependencies](requirements-dev.txt) installed according
+to the [run guide](docs/RUN_GUIDE.md), run `python scripts/gate.py fast` from
+the checkout. These offline tests substitute the model transport. They exercise
+local behavior without sending messages, uploading an archive or training a model.
+The full gate also queries the model catalog and checks the
+[pinned GNN exemplar](.github/GNN.md). It does not evaluate a trained Iris model.
 
 ## Requirements
 
