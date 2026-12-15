@@ -1,5 +1,5 @@
 {
-  "host_baseline": "b1827fec98503e364ccb400dce284aa7a60004f8",
+  "host_baseline": "6073c63e962cef99bcae9e5fced8e11025882fbb",
   "host_repository": "ActiveInferenceInstitute/Garden-of-Iris",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -28,7 +28,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Garden-of-Iris/blob/3eaf35d7b5b1e78fde92dd844c40e6855349b145/docs/architecture/ARCHITECTURE.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
