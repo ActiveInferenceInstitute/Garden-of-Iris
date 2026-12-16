@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Garden-of-Iris",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "CONTRIBUTING.md",
+    "CITATION.cff",
+    "scripts/gate.py",
+    "docs/operations/README.md"
+  ],
+  "rationale": "The reviewed source snapshot covers the experiment and GNN model alongside their archived research outputs."
+}
