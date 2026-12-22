@@ -772,6 +772,21 @@ def construct_monthly_training_data(*, seed=0):
     _write_training_pairs("monthly_iris.csv", final_prompts, "monthly_summaries.csv", seed)
     return final_prompts
 
+# Months touched by each season, from its equinox/solstice bounds. Boundary
+# months belong to both neighbours so no month is dropped from every summary.
+SEASON_MONTHS = {
+    'Winter': (12, 1, 2, 3),
+    'Spring': (3, 4, 5, 6),
+    'Summer': (6, 7, 8, 9),
+    'Fall': (9, 10, 11, 12),
+}
+
+
+def _season_mask(index, season):
+    """Select the months a season covers from a monthly index."""
+    return index.month.isin(SEASON_MONTHS[season])
+
+
 def create_seasonal_summaries():
     # This function will aggregate and summarize the monthly summaries for each season (winter, spring, summer, fall),
     # providing an overview of the key trends and patterns observed during that period.
@@ -780,22 +795,10 @@ def create_seasonal_summaries():
     monthly_summaries_df = _summary_frame('monthly_summaries.csv', 'Month_Year')
     monthly_summaries_df = monthly_summaries_df.set_index('Month_Year')
 
-    # Define custom date ranges for each season based on approximate equinoxes and solstices
-    seasons = {
-        'Winter': ('12-21', '03-20'),
-        'Spring': ('03-21', '06-20'),
-        'Summer': ('06-21', '09-22'),
-        'Fall': ('09-23', '12-20')
-    }
-
     # Loop through each season
-    for season, (start_day, end_day) in seasons.items():
-        # Create a boolean mask to select rows within the date range for each season
-        mask = ((monthly_summaries_df.index.month == int(start_day.split('-')[0])) & (monthly_summaries_df.index.day >= int(start_day.split('-')[1]))) | \
-               ((monthly_summaries_df.index.month == int(end_day.split('-')[0])) & (monthly_summaries_df.index.day <= int(end_day.split('-')[1])))
-
-        # Apply the mask to the DataFrame to get the data for the current season
-        season_data = monthly_summaries_df[mask]
+    for season in SEASON_MONTHS:
+        # Apply the month mask to the DataFrame to get the data for this season
+        season_data = monthly_summaries_df[_season_mask(monthly_summaries_df.index, season)]
         if season_data.empty or not season_data["Summary"].astype(str).str.strip().any():
             continue
 

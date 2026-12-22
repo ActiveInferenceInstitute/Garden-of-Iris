@@ -355,3 +355,20 @@ def test_summary_frame_rejects_a_period_key_in_another_format(tmp_path, monkeypa
     path.write_text("", encoding="utf-8")
     with pytest.raises(ValueError):
         hindsight._summary_frame(path, "Date")
+
+
+def test_season_month_masks_cover_every_month():
+    months = pd.to_datetime([f"2022-{month:02d}-01" for month in range(1, 13)])
+    assert set(months[hindsight._season_mask(months, "Winter")].month) == {
+        12,
+        1,
+        2,
+        3,
+    }
+    covered = set().union(
+        *(
+            set(months[hindsight._season_mask(months, season)].month)
+            for season in hindsight.SEASON_MONTHS
+        )
+    )
+    assert covered == set(range(1, 13))
