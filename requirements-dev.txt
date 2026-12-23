@@ -2,6 +2,12 @@
 openai>=3.68.0
 pandas
 pytest
+# The Discord bot's offline component contract (tests/test_discord_bot.py)
+# imports these after collection; without them the whole module skips.
+discord-py
+pyairtable
+tqdm
+scikit-learn
 # Runtime imports of the pinned GNN parser, which tests/test_gnn_conformance.py
 # loads from the reviewed GNN_PACKAGE_ROOT (same set as RUNTIME_DEPENDENCIES in
 # scripts/check_gnn_conformance.py).
