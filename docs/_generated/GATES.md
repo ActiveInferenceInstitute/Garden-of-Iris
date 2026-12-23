@@ -29,12 +29,12 @@ check once with `all` (`syntax docs tests models gnn`).
 | `tests/test_discord_bot.py` | 15 |
 | `tests/test_gate_cli.py` | 12 |
 | `tests/test_gnn_conformance.py` | 28 |
-| `tests/test_hindsight.py` | 30 |
+| `tests/test_hindsight.py` | 31 |
 | `tests/test_iris_apparently.py` | 8 |
 | `tests/test_iris_llm.py` | 16 |
 | `tests/test_no_legacy_api.py` | 2 |
 | `tests/test_parse_fourthought.py` | 20 |
-| **total** | **138** |
+| **total** | **139** |
 
 ## Measured runtimes
 
