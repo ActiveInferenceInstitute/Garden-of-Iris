@@ -209,6 +209,21 @@ module also defines a `models` dict mapping the `semantic`, `davinci`, and
 davinci IDs are retired); the slots are referenced by the dialectic prompts
 but not used in the main flow.
 
+For synthetic examples, `offline_parse_report(text, responses)` takes one
+group of pre-supplied reply choices for each 3000-character segment of cleaned
+text without fetching input or calling OpenRouter. Before checking replies,
+the report identifies sentence endings at `.`, `!`, or `?` followed by
+whitespace or the end of the text, and assigns each full sentence (including any
+unterminated final sentence) to the segment containing its last character.
+A reply must match the full sentence, ignoring case and an optional final
+period. Fragments that do not match a full sentence are marked `source_mismatch`;
+a full sentence submitted to another segment before acceptance is marked
+`wrong_segment`. Only the first valid sentence/tag pair is accepted; later
+copies are marked as duplicates. The report keeps counts and one-based reply
+segment, choice, and line positions with known tags and rejection reasons,
+but no source or reply text. Blank, malformed, and unrecognized lines
+remain visible. This does not change CLI output.
+
 ### `twitter_archive.py` — Twitter archive converter
 
 Reads `data/tweets.js` (a Twitter archive export; the JSON array is located

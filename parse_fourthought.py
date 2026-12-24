@@ -17,6 +17,7 @@ entry point is :func:`main`.
 
 import re
 import sys
+from collections.abc import Sequence
 
 import iris_llm
 
@@ -96,11 +97,15 @@ def clean_text(text):
     return '. '.join(sentences)
 
 
-def chunk_text(text, max_chunk_length=chunk_length):
-    """Split text into chunks of at most ``max_chunk_length`` characters."""
+def _segment_starts(text_length, max_chunk_length):
     if max_chunk_length < 1:
         raise ValueError("max_chunk_length must be positive")
-    return [text[i:i + max_chunk_length] for i in range(0, len(text), max_chunk_length)]
+    return range(0, text_length, max_chunk_length)
+
+
+def chunk_text(text, max_chunk_length=chunk_length):
+    """Split text into chunks of at most ``max_chunk_length`` characters."""
+    return [text[i:i + max_chunk_length] for i in _segment_starts(len(text), max_chunk_length)]
 
 
 def parse_thoughts(text, model=None):
@@ -136,12 +141,85 @@ def parse_thoughts(text, model=None):
     return claims
 
 
+def _claim_parts(claim):
+    match = re.match(PATTERN, claim)
+    if match:
+        return match.group(1).strip(), match.group(2)
+    return None
+
+
 def classify_claim(claim):
     """Return ``(thought, type)`` for a model line, or ``None`` if malformed."""
-    match = re.match(PATTERN, claim)
-    if not match or not match.group(1).strip():
-        return None
-    return match.group(1).strip(), match.group(2).upper()
+    parts = _claim_parts(claim)
+    return parts if parts and parts[0] else None
+
+
+def _sentence_key(text):
+    return text.removesuffix(".").casefold()
+
+
+def offline_parse_report(text: str, responses: Sequence[Sequence[str]]) -> dict:
+    """Account for synthetic replies without fetching text or calling a model.
+
+    Supply one group of choice texts per fixed-width segment of cleaned text.
+    Each complete sentence belongs to the segment containing its last character.
+    A reply must match the full sentence, ignoring case and a final period.
+    Segment, choice, and newline-delimited line positions are one-based; blank
+    fields are counted even at the ends of a choice. Only the first valid
+    sentence/tag pair is accepted. The report never includes source or reply text.
+    """
+    cleaned = clean_text(text)
+    segment_count = len(_segment_starts(len(cleaned), chunk_length))
+    if len(responses) != segment_count:
+        raise ValueError(f"Expected {segment_count} response group(s), got {len(responses)}")
+
+    sentence_segments = {}
+    for sentence in re.finditer(r"\S.*?(?:[.!?]+(?=\s|$)|$)", cleaned):
+        segment = (sentence.end() - 1) // chunk_length + 1
+        sentence_segments.setdefault(_sentence_key(sentence[0]), set()).add(segment)
+
+    seen = set()
+    lines = []
+    for segment_number, choices in enumerate(responses, 1):
+        for choice_number, choice in enumerate(choices, 1):
+            for line_number, field in enumerate(choice.split("\n"), 1):
+                line = field.strip()
+                tag = None
+                if not line:
+                    reason = "blank"
+                elif (parts := _claim_parts(line)) is None:
+                    _, comma, suffix = line.rpartition(",")
+                    reason = "unknown_tag" if comma and suffix.strip() else "malformed"
+                else:
+                    thought, tag = parts
+                    if not thought:
+                        reason = "empty_thought"
+                    else:
+                        key = _sentence_key(thought)
+                        pair = (key, tag)
+                        if pair in seen:
+                            reason = "duplicate"
+                        elif (owners := sentence_segments.get(key)) is None:
+                            reason = "source_mismatch"
+                        elif segment_number not in owners:
+                            reason = "wrong_segment"
+                        else:
+                            reason = None
+                            seen.add(pair)
+                lines.append({
+                    "segment": segment_number,
+                    "choice": choice_number,
+                    "line": line_number,
+                    "tag": tag,
+                    "rejection_reason": reason,
+                })
+
+    return {
+        "segments": segment_count,
+        "accepted": len(seen),
+        "rejected": len(lines) - len(seen),
+        "lines": lines,
+    }
 
 
 def main(argv=None):

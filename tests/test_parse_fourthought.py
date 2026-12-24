@@ -26,6 +26,50 @@ def test_chunk_text_default_limit_is_3000():
     assert len(parse_fourthought.chunk_text("x" * 9000)) == 3
 
 
+def test_offline_report_accounts_for_crossing_sentence_and_every_response_line():
+    text = "The lamp is on. " * 187 + "The lantern will glow after dusk."
+    first, second = parse_fourthought.chunk_text(parse_fourthought.clean_text(text))
+    assert first.endswith("The lant")
+    assert second == "ern will glow after dusk."
+
+    report = parse_fourthought.offline_parse_report(text, [
+        [
+            "\nThe lamp is on, STATEMENT\nnot a classification\nThe lamp is on, INFERENCE\n"
+            "The lant, PREDICTION\nThe lantern will glow after dusk., PREDICTION",
+        ],
+        [
+            "The lantern will glow after dusk, PREDICTION\n  The lamp is on, STATEMENT\n"
+            "ern will glow after dusk., PREDICTION",
+            "The lantern will glow after dusk, PREDICTION\n, QUESTION\n",
+        ],
+    ])
+
+    assert report == {
+        "segments": 2,
+        "accepted": 2,
+        "rejected": 10,
+        "lines": [
+            {"segment": 1, "choice": 1, "line": 1, "tag": None, "rejection_reason": "blank"},
+            {"segment": 1, "choice": 1, "line": 2, "tag": "STATEMENT", "rejection_reason": None},
+            {"segment": 1, "choice": 1, "line": 3, "tag": None, "rejection_reason": "malformed"},
+            {"segment": 1, "choice": 1, "line": 4, "tag": None, "rejection_reason": "unknown_tag"},
+            {"segment": 1, "choice": 1, "line": 5, "tag": "PREDICTION", "rejection_reason": "source_mismatch"},
+            {"segment": 1, "choice": 1, "line": 6, "tag": "PREDICTION", "rejection_reason": "wrong_segment"},
+            {"segment": 2, "choice": 1, "line": 1, "tag": "PREDICTION", "rejection_reason": None},
+            {"segment": 2, "choice": 1, "line": 2, "tag": "STATEMENT", "rejection_reason": "duplicate"},
+            {"segment": 2, "choice": 1, "line": 3, "tag": "PREDICTION", "rejection_reason": "source_mismatch"},
+            {"segment": 2, "choice": 2, "line": 1, "tag": "PREDICTION", "rejection_reason": "duplicate"},
+            {"segment": 2, "choice": 2, "line": 2, "tag": "QUESTION", "rejection_reason": "empty_thought"},
+            {"segment": 2, "choice": 2, "line": 3, "tag": None, "rejection_reason": "blank"},
+        ],
+    }
+
+
+def test_offline_report_refuses_unmapped_response_groups():
+    with pytest.raises(ValueError, match=r"Expected 1 response group\(s\), got 0"):
+        parse_fourthought.offline_parse_report("The lamp is on.", [])
+
+
 def test_classify_claim_matches_expected_format():
     examples = [
         line
