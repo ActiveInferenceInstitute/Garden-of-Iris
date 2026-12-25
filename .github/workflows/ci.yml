@@ -57,7 +57,7 @@ jobs:
           curl --fail --location --proto '=https' --proto-redir '=https' \
             'https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py' --output "$RUNNER_TEMP/gnn-bootstrap.py"
           curl --fail --location --proto '=https' --proto-redir '=https' \
-            'https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json' --output "$RUNNER_TEMP/gnn-source-manifest.json"
+            'https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json' --output "$RUNNER_TEMP/gnn-source-manifest.json"
           printf '%s\n' \
             "GNN_BOOTSTRAP=$RUNNER_TEMP/gnn-bootstrap.py" \
             "GNN_SOURCE_MANIFEST=$RUNNER_TEMP/gnn-source-manifest.json" >> "$GITHUB_ENV"
