@@ -89,7 +89,7 @@ unavailable, so local gate runs are the only executable gate; a green local
 - Pin file: [`.github/gnn-pin.json`](../.github/gnn-pin.json), schema
   `gnn-importer-pin/v1`.
 - Pinned revision: `ActiveInferenceInstitute/Generalized_Notation_Notation` at
-  tag `v6.0.0`, revision `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded
+  tag `v6.0.0`, revision `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, recorded
   2026-12-06.
 - Pointer: [`.github/GNN.md`](../.github/GNN.md) records what the conformance
   job parses and which sketch set counts.
