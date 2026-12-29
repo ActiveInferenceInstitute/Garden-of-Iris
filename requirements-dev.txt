@@ -1,5 +1,5 @@
 # Dependencies for the CI checks and the test suite (tests/).
-openai>=3.68.0
+openai>=3.74.1
 pandas
 pytest
 # The Discord bot's offline component contract (tests/test_discord_bot.py)
